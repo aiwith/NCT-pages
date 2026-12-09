@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>NCT promo (render source)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#09090c; --surf:#111115; --text:#eceae4; --muted:#7a7485; --muted2:#b0a8c0; --gold:#c8a96a; --blue:#5f96e0; --red:#d46060; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
+  body { font-family:'Outfit',sans-serif; color:var(--text); }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
+  .glow { position:absolute; width:1400px; height:1400px; border-radius:50%; left:260px; top:-300px;
+          background:radial-gradient(circle, rgba(200,169,106,0.16) 0%, rgba(200,169,106,0.04) 40%, transparent 70%); }
+  .scene { position:absolute; inset:0; opacity:0; }
+  .abs { position:absolute; }
+  .eyebrow { font-family:'JetBrains Mono',monospace; font-size:22px; letter-spacing:0.28em; color:var(--gold); text-transform:uppercase; }
+  .headline { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:72px; line-height:1.05; }
+  .sub { font-size:28px; color:var(--muted2); font-weight:300; line-height:1.4; }
+  .hdr { position:absolute; left:120px; top:70px; width:1680px; }
+  .hdr .headline { margin-top:10px; }
+  .hdr .sub { margin-top:12px; }
+  .card { position:absolute; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 20px 60px rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.12); }
+  .card img, .card video { width:100%; height:100%; object-fit:cover; display:block; }
+  .lbl { position:absolute; font-family:'JetBrains Mono',monospace; font-size:20px; letter-spacing:0.12em; color:var(--muted2); text-transform:uppercase; text-align:center; }
+  .tag { position:absolute; left:14px; top:14px; padding:6px 14px; border-radius:999px; background:rgba(9,9,12,0.72);
+         font-family:'JetBrains Mono',monospace; font-size:18px; letter-spacing:0.08em; color:var(--text); border:1px solid rgba(255,255,255,0.18); }
+  .tag.gold { color:#09090c; background:var(--gold); border-color:var(--gold); font-weight:500; }
+  .white { background:#fff; }
+  .white img { object-fit:contain; }
+  .pill { position:absolute; padding:16px 30px; border-radius:16px; background:rgba(17,17,21,0.92); border:1px solid rgba(200,169,106,0.5);
+          font-size:30px; font-weight:400; }
+  .pill b { color:var(--gold); font-weight:500; }
+  .bullet { position:absolute; font-size:32px; font-weight:300; line-height:1.35; padding-left:44px; }
+  .bullet::before { content:''; position:absolute; left:0; top:15px; width:18px; height:18px; border-radius:50%; background:var(--gold); }
+  .bullet b { color:var(--gold); font-weight:500; }
+  .hl { position:absolute; border:4px solid var(--gold); border-radius:14px; box-shadow:0 0 30px rgba(200,169,106,0.8), inset 0 0 20px rgba(200,169,106,0.35); }
+  .sweep { position:absolute; top:0; bottom:0; width:4px; background:var(--gold); box-shadow:0 0 20px 4px rgba(200,169,106,0.8); }
+  .arrow { font-size:80px; color:var(--gold); font-weight:300; }
+  .thumb { position:absolute; border-radius:10px; overflow:hidden; border:3px solid #fff; box-shadow:0 6px 20px rgba(0,0,0,0.6); }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ours-ring { position:absolute; border:5px solid var(--gold); border-radius:20px; box-shadow:0 0 40px rgba(200,169,106,0.7); }
+  .progress { position:absolute; left:0; bottom:0; height:4px; background:var(--gold); opacity:0.7; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="glow"></div>
+
+  <!-- S1 Title -->
+  <div class="scene" id="s1">
+    <div class="abs" id="s1title" style="left:0; width:1920px; top:300px; text-align:center; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:240px; letter-spacing:0.06em; line-height:1;">
+      <span class="ch">N</span><span class="ch">C</span><span class="ch">T</span>
+    </div>
+    <div class="abs" id="s1line" style="left:760px; width:400px; top:578px; height:2px; background:var(--gold);"></div>
+    <div class="abs" id="s1sub" style="left:0; width:1920px; top:610px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:58px; color:var(--text);">Nonlinear Color Transfer via Learnable Bezier Flows</div>
+    <div class="abs" id="s1badge" style="left:0; width:1920px; top:730px; text-align:center;">
+      <span style="display:inline-block; padding:10px 26px; border:1.5px solid var(--gold); border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:26px; letter-spacing:0.2em; color:var(--gold);">CVPR 2026</span>
+    </div>
+  </div>
+
+  <!-- S2 Task -->
+  <div class="scene" id="s2">
+    <div class="hdr" id="s2h">
+      <div class="eyebrow">01 · The Task</div>
+      <div class="headline">Color Transfer</div>
+      <div class="sub">Repaint a <b style="color:var(--text);font-weight:400">content</b> image with the palette of a <b style="color:var(--text);font-weight:400">style</b> image — while keeping its structure.</div>
+    </div>
+    <div class="card" id="s2c" style="left:150px; top:400px; width:480px; height:480px;"><img src="../images/content1-1.jpg"></div>
+    <div class="lbl" id="s2cl" style="left:150px; top:905px; width:480px;">Content</div>
+    <div class="abs arrow" id="s2plus" style="left:655px; top:575px;">+</div>
+    <div class="card" id="s2s" style="left:740px; top:520px; width:240px; height:240px;"><img src="../images/style1-1.jpg"></div>
+    <div class="lbl" id="s2sl" style="left:740px; top:785px; width:240px;">Style</div>
+    <div class="abs" id="s2arrowWrap" style="left:1010px; top:560px; width:230px; height:160px;">
+      <svg width="230" height="160"><path id="s2arrow" d="M10 80 L200 80 M170 50 L205 80 L170 110" stroke="#c8a96a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="card" id="s2r" style="left:1270px; top:400px; width:480px; height:480px;">
+      <img src="../images/content1-1.jpg" style="position:absolute; inset:0;">
+      <div id="s2rclip" style="position:absolute; inset:0;"><img src="../images/result1-1.png"></div>
+      <div class="sweep" id="s2sweep"></div>
+    </div>
+    <div class="lbl" id="s2rl" style="left:1270px; top:905px; width:480px; color:var(--gold);">★ NCT Result</div>
+  </div>
+
+  <!-- S3 Key idea -->
+  <div class="scene" id="s3">
+    <div class="hdr" id="s3h">
+      <div class="eyebrow">02 · Key Idea</div>
+      <div class="headline">Straight paths fail. Curved paths follow color.</div>
+    </div>
+    <div class="abs" style="left:100px; top:250px; width:960px; height:780px; border-radius:24px; background:#0e0e13; border:1px solid rgba(255,255,255,0.08);">
+      <svg id="s3svg" width="960" height="780"></svg>
+    </div>
+    <div class="bullet" id="s3b1" style="left:1140px; top:340px; width:700px;">A <b style="color:var(--muted2)">linear path</b> (Rectified Flow) cuts through <b style="color:var(--red)">implausible colors</b> → artifacts.</div>
+    <div class="bullet" id="s3b2" style="left:1140px; top:520px; width:700px;">NCT learns a <b>Bezier control point</b> that bends the path along realistic colors.</div>
+    <div class="bullet" id="s3b3" style="left:1140px; top:700px; width:700px;">Result: <b>smooth, nonlinear</b> and perceptually coherent color transfer.</div>
+  </div>
+
+  <!-- S4 Training pipeline -->
+  <div class="scene" id="s4">
+    <div class="hdr" id="s4h">
+      <div class="eyebrow">03 · Method</div>
+      <div class="headline">Two-phase training</div>
+    </div>
+    <div class="card white" id="s4view" style="left:110px; top:250px; width:1700px; height:680px;">
+      <img id="s4img" src="../pipeline/train.jpg" style="position:absolute; left:0; top:0; width:1700px; height:680px; transform-origin:0 0; object-fit:fill;">
+    </div>
+    <div class="pill" id="s4p1" style="left:110px; top:960px;"><b>Phase 1</b> · Find the optimal Bezier control point <i>z<sub>g</sub></i> for every image</div>
+    <div class="pill" id="s4p2" style="left:110px; top:960px;"><b>Phase 2</b> · Train an MoE encoder to predict that Bezier flow directly</div>
+  </div>
+
+  <!-- S5 MoE -->
+  <div class="scene" id="s5">
+    <div class="hdr" id="s5h">
+      <div class="eyebrow">03 · Method</div>
+      <div class="headline">Mixture-of-Experts Encoder</div>
+    </div>
+    <div class="card white" id="s5card" style="left:170px; top:230px; width:740px; height:821px;">
+      <img src="../pipeline/moe_encoder.png" style="object-fit:fill;">
+      <div class="hl" id="s5hg" style="left:66.5%; left:calc(910/1820*100%); top:calc(418/2020*100%); width:calc(505/1820*100%); height:calc(148/2020*100%);"></div>
+      <div class="hl" id="s5he" style="left:calc(62/1820*100%); top:calc(845/2020*100%); width:calc(1630/1820*100%); height:calc(155/2020*100%);"></div>
+    </div>
+    <div class="bullet" id="s5b1" style="left:1040px; top:380px; width:760px;"><b>Gating</b> reads the image feature and scores each expert.</div>
+    <div class="bullet" id="s5b2" style="left:1040px; top:540px; width:760px;">Each <b>expert</b> specializes in a different chromatic regime.</div>
+    <div class="bullet" id="s5b3" style="left:1040px; top:700px; width:760px;">Weighted sum → <b>stable Bezier flows</b> on diverse, complex images.</div>
+  </div>
+
+  <!-- S6 Image gallery -->
+  <div class="scene" id="s6">
+    <div class="hdr" id="s6h">
+      <div class="eyebrow">04 · Results</div>
+      <div class="headline">Image Gallery</div>
+    </div>
+    <div id="s6a"></div>
+    <div id="s6b"></div>
+  </div>
+
+  <!-- S7 Video gallery -->
+  <div class="scene" id="s7">
+    <div class="hdr" id="s7h">
+      <div class="eyebrow">04 · Results</div>
+      <div class="headline">Works on video, too</div>
+    </div>
+    <div id="s7grid"></div>
+  </div>
+
+  <!-- S8 Comparison -->
+  <div class="scene" id="s8">
+    <div class="hdr" id="s8h">
+      <div class="eyebrow">05 · Comparison</div>
+      <div class="headline">Fewer artifacts than prior methods</div>
+    </div>
+    <div id="s8grid"></div>
+  </div>
+
+  <!-- S9 Outro -->
+  <div class="scene" id="s9">
+    <div class="abs" style="left:0; width:1920px; top:330px; text-align:center; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:200px; letter-spacing:0.06em; line-height:1;">NCT</div>
+    <div class="abs" style="left:0; width:1920px; top:575px; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:52px;">Nonlinear Color Transfer via Learnable Bezier Flows</div>
+    <div class="abs" style="left:0; width:1920px; top:690px; text-align:center; font-family:'JetBrains Mono',monospace; font-size:26px; letter-spacing:0.2em; color:var(--gold);">CVPR 2026</div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="abs" id="fade" style="inset:0; background:#000; opacity:0;"></div>
+</div>
+
+<script>
+const DUR = 68;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);                      // ease out cubic
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+function sceneA(t, a, b, f = 0.6) { return Math.min(P(t, a, a + f), 1 - P(t, b - f, b)); }
+// fade + rise in
+function rise(el, t, a, d = 0.7, dy = 30) {
+  const x = eo(P(t, a, a + d));
+  el.style.opacity = x;
+  el.style.transform = `translateY(${(1 - x) * dy}px)`;
+}
+function pop(el, t, a, d = 0.6) {
+  const x = eo(P(t, a, a + d));
+  el.style.opacity = x;
+  el.style.transform = `scale(${0.85 + 0.15 * x})`;
+}
+
+/* ---------- build dynamic DOM ---------- */
+// S3 concept svg
+const NS = 'http://www.w3.org/2000/svg';
+const svg = $('s3svg');
+const P0 = [150, 620], C = [470, -60], P1 = [810, 600];
+const qb = (u, c = C) => [ (1-u)*(1-u)*P0[0] + 2*(1-u)*u*c[0] + u*u*P1[0], (1-u)*(1-u)*P0[1] + 2*(1-u)*u*c[1] + u*u*P1[1] ];
+function mk(tag, attrs, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const band = mk('g', {});
+for (let i = 0; i < 900; i++) {
+  const u = rnd(); const [x, y] = qb(u);
+  const r = 70 * (rnd() - 0.5) * 2 * Math.sqrt(rnd());
+  const hue = lerp(210, 330, u);
+  mk('circle', { cx: x + r * 0.8, cy: y + r, r: 2 + rnd() * 3, fill: `hsl(${hue},70%,${55 + rnd()*15}%)`, opacity: 0.55 }, band);
+}
+const bandLabel = mk('text', { x: 90, y: 250, fill: '#b0a8c0', 'font-size': 24, 'text-anchor': 'start', 'font-family': 'JetBrains Mono' }); bandLabel.textContent = 'plausible colors';
+const lin = mk('line', { x1: P0[0], y1: P0[1], x2: P1[0], y2: P1[1], stroke: '#7a7485', 'stroke-width': 5, 'stroke-dasharray': '14 10' });
+const linLabel = mk('text', { x: 480, y: 665, fill: '#d46060', 'font-size': 26, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono' }); linLabel.textContent = '✗ linear path';
+let d = `M${P0[0]} ${P0[1]}`; for (let i = 1; i <= 80; i++) { const [x, y] = qb(i / 80); d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+const bez = mk('path', { d, stroke: '#c8a96a', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' });
+const bezLen = bez.getTotalLength(); bez.style.strokeDasharray = bezLen;
+const ctrlL1 = mk('line', { x1: P0[0], y1: P0[1], x2: C[0], y2: C[1] + 120, stroke: '#5f96e0', 'stroke-width': 2, 'stroke-dasharray': '4 6' });
+const ctrlL2 = mk('line', { x1: P1[0], y1: P1[1], x2: C[0], y2: C[1] + 120, stroke: '#5f96e0', 'stroke-width': 2, 'stroke-dasharray': '4 6' });
+const star = mk('text', { x: C[0], y: C[1] + 120, fill: '#5f96e0', 'font-size': 56, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }); star.textContent = '★';
+const starLabel = mk('text', { x: C[0] + 50, y: C[1] + 125, fill: '#5f96e0', 'font-size': 26, 'font-family': 'JetBrains Mono' }); starLabel.textContent = 'z_g (learned)';
+const bezLabel = mk('text', { x: 820, y: 330, fill: '#c8a96a', 'font-size': 26, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono' }); bezLabel.textContent = '✓ Bezier path';
+const movLin = mk('circle', { r: 13, fill: '#7a7485', stroke: '#fff', 'stroke-width': 3 });
+const movBez = mk('circle', { r: 14, fill: '#c8a96a', stroke: '#fff', 'stroke-width': 3 });
+mk('circle', { cx: P0[0], cy: P0[1], r: 16, fill: '#5f96e0', stroke: '#fff', 'stroke-width': 3 });
+mk('circle', { cx: P1[0], cy: P1[1], r: 16, fill: '#d46060', stroke: '#fff', 'stroke-width': 3 });
+const t0 = mk('text', { x: P0[0], y: P0[1] + 55, fill: '#eceae4', 'font-size': 28, 'text-anchor': 'middle', 'font-family': 'Outfit' }); t0.textContent = 'source z₀';
+const t1 = mk('text', { x: P1[0], y: P1[1] + 55, fill: '#eceae4', 'font-size': 28, 'text-anchor': 'middle', 'font-family': 'Outfit' }); t1.textContent = 'target z₁';
+
+// S6 gallery: before/after wipe cards
+function wipeCard(parent, x, y, w, h, content, result, style, sw) {
+  const card = document.createElement('div'); card.className = 'card'; Object.assign(card.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  card.innerHTML = `<img src="${content}" style="position:absolute;inset:0;"><div class="clip" style="position:absolute;inset:0;"><img src="${result}"></div><div class="sweep"></div>
+    <div class="thumb" style="right:14px; bottom:14px; width:${sw}px; height:${sw}px;"><img src="${style}"></div><div class="tag">Content</div>`;
+  parent.appendChild(card); return card;
+}
+function setWipe(card, x) {
+  card.querySelector('.clip').style.clipPath = `inset(0 ${(1 - x) * 100}% 0 0)`;
+  const sw = card.querySelector('.sweep'); sw.style.left = `calc(${x * 100}% - 2px)`; sw.style.opacity = (x > 0 && x < 1) ? 1 : 0;
+  const tag = card.querySelector('.tag'); if (x >= 1) { tag.textContent = '★ NCT'; tag.className = 'tag gold'; } else { tag.textContent = 'Content'; tag.className = 'tag'; }
+}
+const s6a = [
+  wipeCard($('s6a'), 150, 340, 500, 500, '../images/content1-2.jpg', '../images/result1-2.png', '../images/style1-2.jpg', 130),
+  wipeCard($('s6a'), 710, 340, 500, 500, '../images/content1-4.jpg', '../images/result1-4.png', '../images/style1-4.png', 130),
+  wipeCard($('s6a'), 1270, 340, 500, 500, '../images/content1-6.jpg', '../images/result1-6.png', '../images/style1-6.jpg', 130),
+];
+const s6b = [
+  wipeCard($('s6b'), 150, 330, 1000, 561, '../images/content2-1.png', '../images/result2-1.png', '../images/style2-1.png', 150),
+  wipeCard($('s6b'), 1210, 250, 330, 578, '../images/content3-1.png', '../images/result3-1.png', '../images/style3-1.png', 100),
+  wipeCard($('s6b'), 1580, 250, 324, 578, '../images/content3-2.jpg', '../images/result3-2.png', '../images/style3-2.jpg', 100),
+];
+s6b[1].style.top = s6b[2].style.top = '322px';
+
+// S7 video grid
+const vids = [];
+const vg = [
+  { x: 230, y: 220, src: '../videos/content3.mp4', label: 'Content video', style: null },
+  { x: 970, y: 220, src: '../videos/result3-1.mp4', label: '★ NCT · Style 1', style: '../videos/style3-1.jpg' },
+  { x: 230, y: 650, src: '../videos/result3-2.mp4', label: '★ NCT · Style 2', style: '../videos/style3-2.png' },
+  { x: 970, y: 650, src: '../videos/result3-3.mp4', label: '★ NCT · Style 3', style: '../videos/style3-3.jpg' },
+];
+const s7cards = vg.map((v, i) => {
+  const c = document.createElement('div'); c.className = 'card'; Object.assign(c.style, { left: v.x + 'px', top: v.y + 'px', width: '720px', height: '405px' });
+  c.innerHTML = `<video src="${v.src}" muted preload="auto"></video><div class="tag ${i ? 'gold' : ''}">${v.label}</div>` +
+    (v.style ? `<div class="thumb" style="right:14px; bottom:14px; width:110px; height:110px;"><img src="${v.style}"></div>` : '');
+  $('s7grid').appendChild(c); vids.push(c.querySelector('video')); return c;
+});
+
+// S8 comparison grid
+const cmp = '../images/comparison/';
+const s8in = [];
+[['content6.jpg', 'Content', 80, 300, 440, 225], ['style6.jpg', 'Style', 80, 590, 300, 450]].forEach(([f, l, x, y, w, h]) => {
+  const c = document.createElement('div'); c.className = 'card'; Object.assign(c.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: (l === 'Style' ? 400 : h) + 'px' });
+  c.innerHTML = `<img src="${cmp + f}"><div class="tag">${l}</div>`; $('s8grid').appendChild(c); s8in.push(c);
+});
+const s8r = [
+  ['neuralpreset6.jpg', 'NeuralPreset', 600, 260], ['result_modflows_1779503628556_191339709.png', 'ModFlows', 1230, 260],
+  ['result_nct_wo_moe_1779503628556_191339709.png', 'NCT w/o MoE', 600, 620], ['result_nct_1779503628556_191339709.png', '★ NCT (Ours)', 1230, 620],
+].map(([f, l, x, y], i) => {
+  const c = document.createElement('div'); c.className = 'card'; Object.assign(c.style, { left: x + 'px', top: y + 'px', width: '600px', height: '307px' });
+  c.innerHTML = `<img src="${cmp + f}"><div class="tag ${i === 3 ? 'gold' : ''}">${l}</div><div class="dim" style="position:absolute;inset:0;background:#09090c;opacity:0;"></div>`;
+  $('s8grid').appendChild(c); return c;
+});
+const ring = document.createElement('div'); ring.className = 'ours-ring'; Object.assign(ring.style, { left: '1220px', top: '610px', width: '620px', height: '327px' }); $('s8grid').appendChild(ring);
+const verdict = document.createElement('div'); verdict.className = 'pill'; verdict.style.left = '600px'; verdict.style.top = '962px';
+verdict.innerHTML = 'Baselines drift to <b style="color:var(--red)">unnatural tones</b> — <b>NCT</b> stays faithful to the style.'; $('s8grid').appendChild(verdict);
+
+/* ---------- timeline ---------- */
+const T = { s1: [0, 5], s2: [5, 12.5], s3: [12.5, 23], s4: [23, 33], s5: [33, 39], s6: [39, 49], s7: [49, 56.5], s8: [56.5, 64.5], s9: [64.5, 68] };
+
+window.renderAt = async function (t) {
+  for (const k in T) $(k).style.opacity = sceneA(t, T[k][0], T[k][1], k === 's1' ? 0.01 : 0.6);
+  $('glow').style.transform = `translate(${Math.sin(t * 0.25) * 200}px, ${Math.cos(t * 0.2) * 80}px)`;
+  $('progress').style.width = (t / DUR * 100) + '%';
+  $('fade').style.opacity = P(t, DUR - 0.8, DUR);
+
+  // S1
+  if (t < 5.5) {
+    [...document.querySelectorAll('#s1 .ch')].forEach((ch, i) => { ch.style.display = 'inline-block'; rise(ch, t, 0.2 + i * 0.18, 0.9, 60); });
+    const l = eio(P(t, 0.9, 1.9)); $('s1line').style.transform = `scaleX(${l})`;
+    rise($('s1sub'), t, 1.4, 0.9); rise($('s1badge'), t, 2.0, 0.8);
+  }
+  // S2
+  if (t > 4.5 && t < 13) {
+    rise($('s2h'), t, 5.1); pop($('s2c'), t, 5.6); rise($('s2cl'), t, 5.8);
+    pop($('s2plus'), t, 6.3); pop($('s2s'), t, 6.5); rise($('s2sl'), t, 6.7);
+    const a = $('s2arrow'); a.style.strokeDasharray = 400; a.style.strokeDashoffset = 400 * (1 - eio(P(t, 7.2, 7.9)));
+    pop($('s2r'), t, 7.6);
+    const w = eio(P(t, 8.4, 10.2)); $('s2rclip').style.clipPath = `inset(0 ${(1 - w) * 100}% 0 0)`;
+    $('s2sweep').style.left = `calc(${w * 100}% - 2px)`; $('s2sweep').style.opacity = (w > 0 && w < 1) ? 1 : 0;
+    rise($('s2rl'), t, 10.2);
+  }
+  // S3
+  if (t > 12 && t < 23.5) {
+    rise($('s3h'), t, 13.0);
+    band.style.opacity = eo(P(t, 13.4, 14.4)); bandLabel.style.opacity = eo(P(t, 13.8, 14.6));
+    const ll = eio(P(t, 14.6, 15.6)); lin.setAttribute('x2', lerp(P0[0], P1[0], ll)); lin.setAttribute('y2', lerp(P0[1], P1[1], ll));
+    const ml = eio(P(t, 15.6, 17.0)); movLin.setAttribute('cx', lerp(P0[0], P1[0], ml)); movLin.setAttribute('cy', lerp(P0[1], P1[1], ml));
+    movLin.style.opacity = P(t, 15.5, 15.6) * (1 - P(t, 20.5, 21)); linLabel.style.opacity = eo(P(t, 16.2, 16.8));
+    rise($('s3b1'), t, 16.0);
+    const sp = eo(P(t, 17.4, 18.2)); star.style.opacity = sp; starLabel.style.opacity = sp; ctrlL1.style.opacity = ctrlL2.style.opacity = sp * 0.8;
+    star.setAttribute('y', C[1] + 120 - 40 * (1 - sp));
+    bez.style.strokeDashoffset = bezLen * (1 - eio(P(t, 18.2, 19.4)));
+    rise($('s3b2'), t, 17.8);
+    const mb = eio(P(t, 19.4, 20.9)); const [bx, by] = qb(mb); movBez.setAttribute('cx', bx); movBez.setAttribute('cy', by);
+    movBez.style.opacity = P(t, 19.3, 19.4); bezLabel.style.opacity = eo(P(t, 19.8, 20.4));
+    rise($('s3b3'), t, 20.6);
+  }
+  // S4: ken burns over train.jpg (1700x680 view; native-proportional image 1700x680)
+  if (t > 22.5 && t < 33.5) {
+    rise($('s4h'), t, 23.4);
+    // keyframes: [time, scale, tx, ty]
+    const K = [[23, 1, 0, 0], [24.6, 1, 0, 0], [25.6, 1.75, -40, -20], [28.3, 1.75, -40, -20], [29.3, 1.75, -1300, -20], [32, 1.75, -1300, -20], [33, 1.2, -170, -70]];
+    let s = 1, tx = 0, ty = 0;
+    for (let i = 0; i < K.length - 1; i++) { const [ta, sa, xa, ya] = K[i], [tb, sb, xb, yb] = K[i + 1]; if (t >= ta) { const x = eio(P(t, ta, tb)); s = lerp(sa, sb, x); tx = lerp(xa, xb, x); ty = lerp(ya, yb, x); } }
+    $('s4img').style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    $('s4p1').style.opacity = Math.min(eo(P(t, 25.4, 25.9)), 1 - P(t, 28.4, 28.8)); $('s4p1').style.transform = `translateY(${(1 - eo(P(t, 25.4, 25.9))) * 20}px)`;
+    $('s4p2').style.opacity = Math.min(eo(P(t, 29.2, 29.7)), 1 - P(t, 32.2, 32.6)); $('s4p2').style.transform = `translateY(${(1 - eo(P(t, 29.2, 29.7))) * 20}px)`;
+  }
+  // S5
+  if (t > 32.5 && t < 39.5) {
+    rise($('s5h'), t, 33.4); pop($('s5card'), t, 33.6, 0.8);
+    rise($('s5b1'), t, 34.3); rise($('s5b2'), t, 35.5); rise($('s5b3'), t, 36.7);
+    const g = Math.min(P(t, 34.3, 34.6), 1 - P(t, 35.3, 35.6)); $('s5hg').style.opacity = g * (0.75 + 0.25 * Math.sin(t * 9));
+    const e = Math.min(P(t, 35.5, 35.8), 1 - P(t, 36.5, 36.8)); $('s5he').style.opacity = e * (0.75 + 0.25 * Math.sin(t * 9));
+  }
+  // S6
+  if (t > 38.5 && t < 49.5) {
+    rise($('s6h'), t, 39.4);
+    const A = Math.min(1, 1 - P(t, 43.8, 44.3)); $('s6a').style.opacity = A;
+    s6a.forEach((c, i) => { pop(c, t, 39.6 + i * 0.2); setWipe(c, eio(P(t, 40.6 + i * 0.35, 41.9 + i * 0.35))); });
+    $('s6b').style.opacity = P(t, 44.3, 44.6);
+    s6b.forEach((c, i) => { pop(c, t, 44.3 + i * 0.2); setWipe(c, eio(P(t, 45.0 + i * 0.35, 46.4 + i * 0.35))); });
+  }
+  // S7
+  if (t > 48.5 && t < 57) {
+    rise($('s7h'), t, 49.4);
+    s7cards.forEach((c, i) => pop(c, t, 49.6 + i * 0.25));
+    const vt = 3 + Math.max(0, t - 49.5);
+    await Promise.all(vids.map(v => new Promise(res => {
+      if (Math.abs(v.currentTime - vt) < 0.001 && v.readyState >= 2) return res();
+      v.addEventListener('seeked', () => res(), { once: true }); v.currentTime = vt;
+    })));
+  }
+  // S8
+  if (t > 56 && t < 65) {
+    rise($('s8h'), t, 57.4);
+    s8in.forEach((c, i) => pop(c, t, 57.6 + i * 0.2));
+    s8r.forEach((c, i) => pop(c, t, 58.2 + i * 0.25));
+    // spotlight: dim baselines one by one, then focus ours
+    const focus = P(t, 60.6, 61.2);
+    s8r.forEach((c, i) => { c.querySelector('.dim').style.opacity = i === 3 ? 0 : 0.35 * focus; });
+    ring.style.opacity = focus * (0.85 + 0.15 * Math.sin(t * 6));
+    rise(verdict, t, 61.2);
+  }
+};
+
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  await Promise.all(vids.map(v => v.readyState >= 1 ? 0 : new Promise(r => v.addEventListener('loadedmetadata', r, { once: true }))));
+  return true;
+})();
+
+// live preview when opened directly: ?t=12 freezes, otherwise plays
+if (!navigator.webdriver) {
+  const q = new URLSearchParams(location.search).get('t');
+  window.ready.then(() => {
+    if (q !== null) { renderAt(+q); return; }
+    const st = performance.now(); let busy = false;
+    const loop = async () => { if (!busy) { busy = true; await renderAt(((performance.now() - st) / 1000) % DUR); busy = false; } requestAnimationFrame(loop); };
+    loop();
+  });
+}
+</script>
+</body>
+</html>
